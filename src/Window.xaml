@@ -1,0 +1,209 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:a="clr-namespace:RecKoning;assembly=Rec-Koning"
+        Title="Rec-Koning" Width="1040" Height="700" MinWidth="900" MinHeight="620"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
+        Background="#0D1115" Foreground="#F2F5F7" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
+        UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Ideal">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="44" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False"/>
+  </WindowChrome.WindowChrome>
+  <Window.Resources>
+    <!-- The styles are those of Sys-Torming, with a colour of its own -->
+    <SolidColorBrush x:Key="Ink" Color="#F2F5F7"/>
+    <SolidColorBrush x:Key="Dim" Color="#9AA8B5"/>
+    <SolidColorBrush x:Key="Plate" Color="#151B21"/>
+    <SolidColorBrush x:Key="Raised" Color="#222B34"/>
+    <SolidColorBrush x:Key="Rec" Color="#FF4053"/>
+    <SolidColorBrush x:Key="OnRec" Color="#1C0307"/>
+    <SolidColorBrush x:Key="Playing" Color="#4FA3DA"/>
+    <SolidColorBrush x:Key="Calm" Color="#39434D"/>
+    <FontFamily x:Key="Steel">Bahnschrift, Segoe UI</FontFamily>
+    <FontFamily x:Key="Glyph">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+    <Style x:Key="Focus"><Setter Property="Control.Template"><Setter.Value>
+      <ControlTemplate><Rectangle Margin="-3" Stroke="#F2F5F7" StrokeThickness="2"/></ControlTemplate></Setter.Value></Setter></Style>
+
+    <Style x:Key="Head" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource Steel}"/><Setter Property="FontStretch" Value="Condensed"/><Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+
+    <Style x:Key="Label" TargetType="TextBlock"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="14"/></Style>
+
+    <Style x:Key="Small" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource Dim}"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+
+    <Style x:Key="Main" TargetType="Button">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="{StaticResource OnRec}"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <a:Plate x:Name="p" Fill="{StaticResource Rec}" Cut="16"><ContentPresenter Margin="20,12,20,12" VerticalAlignment="Center"/></a:Plate>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="p" Property="Fill" Value="#FF6B7A"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="p" Property="Fill" Value="#DB2A3D"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="p" Property="Fill" Value="#222B34"/><Setter Property="Foreground" Value="#9AA8B5"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <Style x:Key="Link" TargetType="Button">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#8CC8EE"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border Background="Transparent" Padding="0,3,0,3"><TextBlock Text="{TemplateBinding Content}" TextDecorations="Underline"/></Border>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="#F2F5F7"/></Trigger></ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <Style x:Key="Caption" TargetType="Button">
+      <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/><Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="FontFamily" Value="{StaticResource Glyph}"/><Setter Property="FontSize" Value="10"/><Setter Property="Foreground" Value="{StaticResource Dim}"/><Setter Property="Width" Value="46"/><Setter Property="Height" Value="34"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="b" Background="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#222B34"/><Setter Property="Foreground" Value="#F2F5F7"/></Trigger></ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <Style TargetType="CheckBox">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="CheckBox">
+          <Grid Background="Transparent">
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <ContentPresenter VerticalAlignment="Center" Margin="0,0,14,0"/>
+            <a:Plate x:Name="t" Grid.Column="1" Width="44" Height="22" Cut="6" Fill="#33404C" VerticalAlignment="Center">
+              <a:Plate x:Name="k" Width="18" Height="16" Cut="4" Fill="#9AA8B5" HorizontalAlignment="Left" Margin="3,0,3,0" VerticalAlignment="Center"/>
+            </a:Plate>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+            <Trigger Property="IsChecked" Value="True"><Setter TargetName="t" Property="Fill" Value="{StaticResource Rec}"/><Setter TargetName="k" Property="Fill" Value="#1C0307"/><Setter TargetName="k" Property="HorizontalAlignment" Value="Right"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <Style TargetType="ToolTip">
+      <Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToolTip">
+        <Border Background="#2A343E" BorderBrush="#4B5866" BorderThickness="1" Padding="10,7,10,8" MaxWidth="320"><ContentPresenter/></Border></ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+        <Track x:Name="PART_Track" IsDirectionReversed="True">
+          <Track.DecreaseRepeatButton><RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/></Track.DecreaseRepeatButton>
+          <Track.IncreaseRepeatButton><RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/></Track.IncreaseRepeatButton>
+          <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Rectangle x:Name="r" Fill="#33404C" Margin="4,0,0,0"/>
+            <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="r" Property="Fill" Value="#5A6875"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+        </Track></ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <Style x:Key="AppItem" TargetType="ListBoxItem"><Setter Property="Foreground" Value="{StaticResource Ink}"/>
+      <Setter Property="IsSelected" Value="{Binding Chosen, Mode=TwoWay}"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="AutomationProperties.Name" Value="{Binding Name}"/><Setter Property="AutomationProperties.HelpText" Value="{Binding Status}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <DataTemplate x:Key="AppRow">
+      <a:Plate x:Name="row" Fill="{StaticResource Plate}" Cut="10" Margin="0,0,8,5" Opacity="{Binding Fade}">
+        <Grid Margin="14,8,14,9">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="28"/><ColumnDefinition/><ColumnDefinition Width="120"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <Image Source="{Binding Icon}" Width="28" Height="28" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <StackPanel Grid.Column="1" Margin="14,0,16,0" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" TextTrimming="CharacterEllipsis"/>
+            <DockPanel Margin="0,2,0,0">
+              <Rectangle Width="8" Height="8" Fill="{Binding Mark}" Margin="0,1,7,0"/>
+              <TextBlock Text="{Binding Status}" Foreground="{StaticResource Dim}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Status}"/>
+            </DockPanel>
+          </StackPanel>
+          <a:Meter Grid.Column="2" Height="6" Level="{Binding Level}" Fill="{Binding Mark}" VerticalAlignment="Center"/>
+          <a:Plate x:Name="t" Grid.Column="3" Width="44" Height="22" Cut="6" Fill="#33404C" VerticalAlignment="Center" Margin="22,0,0,0">
+            <a:Plate x:Name="k" Width="18" Height="16" Cut="4" Fill="#9AA8B5" HorizontalAlignment="Left" Margin="3,0,3,0" VerticalAlignment="Center"/>
+          </a:Plate>
+        </Grid>
+      </a:Plate>
+      <DataTemplate.Triggers>
+        <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"><Setter TargetName="row" Property="Fill" Value="#1A2128"/></DataTrigger>
+        <DataTrigger Binding="{Binding Chosen}" Value="True">
+          <Setter TargetName="row" Property="Fill" Value="#1C242C"/><Setter TargetName="row" Property="Edge" Value="{StaticResource Rec}"/>
+          <Setter TargetName="t" Property="Fill" Value="{StaticResource Rec}"/><Setter TargetName="k" Property="Fill" Value="#1C0307"/><Setter TargetName="k" Property="HorizontalAlignment" Value="Right"/>
+        </DataTrigger>
+        <DataTrigger Binding="{Binding IsKeyboardFocused, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True"><Setter TargetName="row" Property="Edge" Value="#F2F5F7"/></DataTrigger>
+      </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <DataTemplate x:Key="SavedRow">
+      <DockPanel Margin="0,0,0,5">
+        <TextBlock DockPanel.Dock="Right" Text="{Binding Length}" Foreground="{StaticResource Dim}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+        <Button Style="{StaticResource Link}" Content="{Binding Name}" Tag="{Binding Path}" ToolTip="{Binding Path}" HorizontalAlignment="Left"/>
+      </DockPanel>
+    </DataTemplate>
+  </Window.Resources>
+
+  <Grid Margin="22,0,22,18">
+    <Grid.RowDefinitions><RowDefinition Height="44"/><RowDefinition/></Grid.RowDefinitions>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="312"/><ColumnDefinition Width="26"/><ColumnDefinition/></Grid.ColumnDefinitions>
+
+    <TextBlock Grid.Column="2" Style="{StaticResource Label}" Text="{a:S 'Choose what to record|Διάλεξε τι θα γράψεις'}" VerticalAlignment="Center" Margin="0,4,0,0"/>
+    <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,-22,0">
+      <Button x:Name="Lang" Style="{StaticResource Link}" VerticalAlignment="Center" Margin="0,4,14,0" WindowChrome.IsHitTestVisibleInChrome="True"/>
+      <Button x:Name="Min" Style="{StaticResource Caption}" Content="&#xE921;" AutomationProperties.Name="{a:S 'Minimize|Ελαχιστοποίηση'}"/>
+      <Button x:Name="Max" Style="{StaticResource Caption}" Content="&#xE922;" AutomationProperties.Name="{a:S 'Maximize|Μεγιστοποίηση'}"/>
+      <Button x:Name="Quit" Style="{StaticResource Caption}" Content="&#xE8BB;" ToolTip="{a:S 'Close. A recording that runs is saved first.|Κλείσιμο. Αν γράφει, πρώτα αποθηκεύει.'}" AutomationProperties.Name="{a:S 'Close|Κλείσιμο'}"/>
+    </StackPanel>
+
+    <Grid Grid.RowSpan="2" Margin="0,14,0,0">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,22">
+        <Image x:Name="Logo" Height="56" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+          <TextBlock Style="{StaticResource Head}" FontSize="36" LineHeight="36" LineStackingStrategy="BlockLineHeight" Text="REC-KONING"/>
+          <TextBlock x:Name="Caption" Foreground="{StaticResource Dim}"/>
+        </StackPanel>
+      </StackPanel>
+      <TextBlock x:Name="Clock" Grid.Row="1" Style="{StaticResource Head}" FontSize="84" LineHeight="76" LineStackingStrategy="BlockLineHeight" Text="00:00"/>
+      <TextBlock x:Name="Headline" Grid.Row="2" Style="{StaticResource Head}" FontSize="24" Margin="0,6,0,0"/>
+      <TextBlock x:Name="Message" Grid.Row="3" Style="{StaticResource Small}" Margin="0,4,0,0" MinHeight="54" AutomationProperties.LiveSetting="Polite"/>
+      <StackPanel x:Name="SavedBox" Grid.Row="4" Margin="0,14,0,0" Visibility="Collapsed" ClipToBounds="True">
+        <TextBlock Text="{a:S 'Recorded just now|Μόλις γράφτηκαν'}" Foreground="{StaticResource Dim}" Margin="0,0,0,6"/>
+        <ItemsControl x:Name="Saved" ItemTemplate="{StaticResource SavedRow}" Focusable="False"/>
+      </StackPanel>
+      <CheckBox x:Name="Joined" Grid.Row="5" Margin="0,12,0,0" AutomationProperties.Name="{a:S 'All apps in one file|Όλες οι εφαρμογές σε ένα αρχείο'}">
+        <StackPanel>
+          <TextBlock Style="{StaticResource Label}" Text="{a:S 'All in one file|Όλα σε ένα αρχείο'}"/>
+          <TextBlock Foreground="{StaticResource Dim}" Text="{a:S 'Otherwise each app gets its own|Αλλιώς κάθε εφαρμογή στο δικό της'}"/>
+        </StackPanel>
+      </CheckBox>
+      <DockPanel Grid.Row="6" Margin="0,14,0,14">
+        <Button x:Name="Open" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="{a:S 'Open|Άνοιγμα'}" Margin="14,0,0,0" AutomationProperties.Name="{a:S 'Open the folder|Άνοιγμα φακέλου'}"/>
+        <Button x:Name="Change" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="{a:S 'Change|Αλλαγή'}" Margin="14,0,0,0" AutomationProperties.Name="{a:S 'Change the folder|Αλλαγή φακέλου'}"/>
+        <TextBlock x:Name="Folder" Foreground="{StaticResource Dim}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+      </DockPanel>
+      <Button x:Name="Go" Grid.Row="7" Style="{StaticResource Main}">
+        <StackPanel>
+          <TextBlock x:Name="GoHead" Style="{StaticResource Head}" FontSize="28"/>
+          <TextBlock x:Name="GoSub" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+      </Button>
+    </Grid>
+
+    <Grid Grid.Row="1" Grid.Column="2">
+      <Grid.RowDefinitions><RowDefinition Height="176"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+      <a:Tape x:Name="Tape"/>
+      <DockPanel Grid.Row="1" Margin="0,16,8,8">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Rectangle Width="10" Height="10" Fill="{StaticResource Rec}" Margin="0,1,7,0"/><TextBlock Text="{a:S 'Recording|Γράφεται'}" Foreground="{StaticResource Dim}"/>
+          <Rectangle Width="10" Height="10" Fill="{StaticResource Playing}" Margin="16,1,7,0"/><TextBlock Text="{a:S 'Playing|Παίζει'}" Foreground="{StaticResource Dim}"/>
+          <Rectangle Width="10" Height="10" Fill="{StaticResource Calm}" Margin="16,1,7,0"/><TextBlock Text="{a:S 'Quiet|Ησυχία'}" Foreground="{StaticResource Dim}"/>
+        </StackPanel>
+        <TextBlock Style="{StaticResource Label}" Text="{a:S 'Apps|Εφαρμογές'}"/>
+      </DockPanel>
+      <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Focusable="False">
+        <ListBox x:Name="Apps" SelectionMode="Multiple" Foreground="{StaticResource Ink}" ItemTemplate="{StaticResource AppRow}" ItemContainerStyle="{StaticResource AppItem}" HorizontalContentAlignment="Stretch" AutomationProperties.Name="{a:S 'Apps|Εφαρμογές'}">
+          <ListBox.Template><ControlTemplate TargetType="ListBox"><ItemsPresenter/></ControlTemplate></ListBox.Template>
+        </ListBox>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</Window>
