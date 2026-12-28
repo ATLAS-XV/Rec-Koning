@@ -4,7 +4,7 @@
 
 Γράφει τον ήχο μιας εφαρμογής, πολλών μαζί ή όλου του PC, και τον σώζει σε MP3. Ό,τι άλλο κι αν γίνεται στον υπολογιστή, μένει έξω. Δωρεάν και ανοιχτού κώδικα, για Windows 10 και 11, από τον ATLAS-XV. **Είναι δοκιμαστική έκδοση (beta).**
 
-[English](README.md) · **[Κατέβασε το Rec-Koning.exe](https://github.com/ATLAS-XV/Rec-Koning/releases/latest/download/Rec-Koning.exe)** · [Όλες οι εκδόσεις](https://github.com/ATLAS-XV/Rec-Koning/releases)
+[English](README.md) · **[Πάρε το με το Com-Manding](https://github.com/ATLAS-XV/Com-Manding/releases/latest/download/Com-Manding-Setup.exe)** · [Όλες οι εκδόσεις](https://github.com/ATLAS-XV/Rec-Koning/releases)
 
 ![Το παράθυρο του Rec-Koning: γράφονται δύο εφαρμογές, η καθεμία στη δική της λωρίδα, ενώ ένα παιχνίδι που επίσης παίζει μένει έξω](pictures/main.el.png)
 
@@ -33,20 +33,25 @@
 
 ## Κατέβασμα
 
-1. Κατέβασε το [Rec-Koning.exe](https://github.com/ATLAS-XV/Rec-Koning/releases/latest/download/Rec-Koning.exe).
-2. Βάλ' το εκεί που θέλεις να μείνει και κάνε διπλό κλικ. Δεν χρειάζεται εγκατάσταση.
+1. Κατέβασε το [Com-Manding-Setup.exe](https://github.com/ATLAS-XV/Com-Manding/releases/latest/download/Com-Manding-Setup.exe) και εγκατάστησέ το. Το [Com-Manding](https://github.com/ATLAS-XV/Com-Manding) είναι ο launcher για όλες τις εφαρμογές του ATLAS-XV.
+2. Στο παράθυρό του, πάτα Εγκατάσταση δίπλα στο Rec-Koning.
+3. Πάτα Άνοιγμα. Από εκεί και πέρα το Rec-Koning υπάρχει και στο μενού Έναρξης.
+
+Όταν βγαίνει νέα έκδοση, το Com-Manding δείχνει κουμπί Ενημέρωση.
+
+**Μόνο το Rec-Koning, χωρίς το Com-Manding:** κατέβασε το [Rec-Koning.exe](https://github.com/ATLAS-XV/Rec-Koning/releases/latest/download/Rec-Koning.exe), βάλ' το εκεί που θέλεις να μείνει και κάνε διπλό κλικ. Δεν χρειάζεται εγκατάσταση.
 
 Θέλει Windows 11, ή Windows 10 έκδοση 2004 και νεότερα, σε συνηθισμένο υπολογιστή 64-bit. Δεν χρειάζεται διαχειριστή.
 
-**Τα Windows μπορεί να σε προειδοποιήσουν** ότι δεν ξέρουν την εφαρμογή, επειδή δεν έχει πληρωμένη υπογραφή. Μην προσπεράσεις απλώς την προειδοποίηση. Πρώτα έλεγξε ότι έχεις το αρχείο αυτής της σελίδας: [η έκδοση](https://github.com/ATLAS-XV/Rec-Koning/releases/latest) δείχνει το SHA-256 της, και αυτή η εντολή στο PowerShell δείχνει του δικού σου αρχείου.
+**Τα Windows μπορεί να σε προειδοποιήσουν** ότι δεν ξέρουν την εφαρμογή, επειδή δεν έχει πληρωμένη υπογραφή. Μην προσπεράσεις απλώς την προειδοποίηση. Πρώτα έλεγξε το αρχείο: [η έκδοση του Com-Manding](https://github.com/ATLAS-XV/Com-Manding/releases/latest) δείχνει το SHA-256 του, και αυτή η εντολή PowerShell δείχνει του δικού σου αρχείου. Για τα αρχεία του Rec-Koning, δες [τη δική του έκδοση](https://github.com/ATLAS-XV/Rec-Koning/releases/latest).
 
 ```powershell
-Get-FileHash "$HOME\Downloads\Rec-Koning.exe"
+Get-FileHash "$HOME\Downloads\Com-Manding-Setup.exe"
 ```
 
 Αν διαφέρουν, σβήσε το αρχείο. Αν είναι ίδια και εμπιστεύεσαι αυτή τη σελίδα, πάτα «Περισσότερες πληροφορίες» και «Εκτέλεση οπωσδήποτε». Αν έχεις ανοιχτό το Smart App Control, τα Windows μπορεί να το μπλοκάρουν τελείως. Άφησε αυτή την προστασία ανοιχτή.
 
-**Για να το αφαιρέσεις**, σβήσε το `Rec-Koning.exe` και τον φάκελο `%LOCALAPPDATA%\Rec-Koning`, όπου κρατάει τις ρυθμίσεις σου. Οι εγγραφές σου μένουν.
+**Για να το αφαιρέσεις**, διάλεξε Περισσότερα, Αφαίρεση στο Com-Manding, ή σβήσε το `Rec-Koning.exe` που κατέβασες εσύ. Μετά μένει μόνο ο φάκελος `%LOCALAPPDATA%\Rec-Koning`, όπου κρατάει τις ρυθμίσεις σου. Οι εγγραφές σου μένουν.
 
 ## Χτίσ' το μόνος σου
 
