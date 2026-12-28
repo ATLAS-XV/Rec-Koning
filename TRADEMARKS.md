@@ -1,6 +1,6 @@
 # The Rec-Koning name and logo
 
-"Rec-Koning" and the Rec-Koning logo, a round recorder sign with sound inside it on a red badge, are used by ATLAS-XV to identify this software. The name has been in public use for this software since 29 December 2026.
+"Rec-Koning" and the Rec-Koning logo, a round recorder sign with sound inside it on a red badge, are used by ATLAS-XV to identify this software. The name has been in public use for this software since 28 December 2026.
 
 They are unregistered marks. All rights in them are reserved.
 
