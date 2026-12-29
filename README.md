@@ -39,11 +39,9 @@ The files are MP3 with 320 kbps. They go to `Music\Rec-Koning`, or to a folder y
 
 When a new version is out, Com-Manding shows an Update button.
 
-**Only Rec-Koning, without Com-Manding:** download [Rec-Koning.exe](https://github.com/ATLAS-XV/Rec-Koning/releases/latest/download/Rec-Koning.exe), put it where you want to keep it and double-click it. There is nothing to install.
-
 You need Windows 11, or Windows 10 version 2004 or later, on an ordinary 64-bit PC. It needs no administrator.
 
-**Windows may warn you** that it does not know the app, because it has no paid signature. Do not just click the warning away. First check the file: [the release of Com-Manding](https://github.com/ATLAS-XV/Com-Manding/releases/latest) shows its SHA-256, and this PowerShell command shows the one of your file. For the files of Rec-Koning, look at [its own release](https://github.com/ATLAS-XV/Rec-Koning/releases/latest).
+**Windows may warn you** that it does not know the app, because it has no paid signature. Do not just click the warning away. First check the file: [the release of Com-Manding](https://github.com/ATLAS-XV/Com-Manding/releases/latest) shows its SHA-256, and this PowerShell command shows the one of your file. Com-Manding checks the files of Rec-Koning by itself.
 
 ```powershell
 Get-FileHash "$HOME\Downloads\Com-Manding-Setup.exe"
@@ -51,7 +49,7 @@ Get-FileHash "$HOME\Downloads\Com-Manding-Setup.exe"
 
 If the two differ, delete the file. If they match and you trust this page, choose More info and Run anyway. On a PC with Smart App Control switched on, Windows may block it completely. Please leave that protection on.
 
-**To remove it**, choose More, Remove in Com-Manding, or delete the `Rec-Koning.exe` you downloaded yourself. What is left then is the folder `%LOCALAPPDATA%\Rec-Koning`, where it keeps your settings. Your recordings stay.
+**To remove it**, choose More, Remove in Com-Manding. What is left then is the folder `%LOCALAPPDATA%\Rec-Koning`, where it keeps your settings. Your recordings stay.
 
 ## Build it yourself
 
