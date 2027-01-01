@@ -4,7 +4,7 @@
 
 Γράφει τον ήχο μιας εφαρμογής, πολλών μαζί ή όλου του PC, και τον σώζει σε MP3. Ό,τι άλλο κι αν γίνεται στον υπολογιστή, μένει έξω. Δωρεάν και ανοιχτού κώδικα, για Windows 10 και 11, από τον ATLAS-XV. **Είναι δοκιμαστική έκδοση (beta).**
 
-[English](README.md) · **[Πάρε το με το Com-Manding](https://github.com/ATLAS-XV/Com-Manding/releases/latest/download/Com-Manding-Setup.exe)** · [Όλες οι εκδόσεις](https://github.com/ATLAS-XV/Rec-Koning/releases)
+[English](README.md) · **[Πάρε το με το Com-Manding](https://github.com/ATLAS-XV/Com-Manding/releases/latest/download/Com-Manding-Setup.exe)** · [Το site](https://darkhorizonproject.com/rec-koning/) · [Όλες οι εκδόσεις](https://github.com/ATLAS-XV/Rec-Koning/releases)
 
 ![Το παράθυρο του Rec-Koning: γράφονται δύο εφαρμογές, η καθεμία στη δική της λωρίδα, ενώ ένα παιχνίδι που επίσης παίζει μένει έξω](pictures/main.el.png)
 

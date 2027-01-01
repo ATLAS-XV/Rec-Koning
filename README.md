@@ -4,7 +4,7 @@
 
 Records what one app plays, several apps at once, or the whole PC, and saves it as MP3. Whatever else happens on the PC stays out. Free and open source, for Windows 10 and 11, by ATLAS-XV. **This is a beta.**
 
-[Ελληνικά](README.el.md) · **[Get it with Com-Manding](https://github.com/ATLAS-XV/Com-Manding/releases/latest/download/Com-Manding-Setup.exe)** · [All releases](https://github.com/ATLAS-XV/Rec-Koning/releases)
+[Ελληνικά](README.el.md) · **[Get it with Com-Manding](https://github.com/ATLAS-XV/Com-Manding/releases/latest/download/Com-Manding-Setup.exe)** · [Website](https://darkhorizonproject.com/rec-koning/) · [All releases](https://github.com/ATLAS-XV/Rec-Koning/releases)
 
 ![The Rec-Koning window: two apps are being recorded, each on its own lane, while a game that also plays stays out](pictures/main.png)
 
